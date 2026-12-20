@@ -1,0 +1,135 @@
+table anomaly_repository_contributions
+	lineageTag: 30cafee8-84b4-4d1e-951e-03402191f7f9
+
+	column metric
+		dataType: string
+		lineageTag: dba74694-ce6f-4359-9c6b-0bbd4a5f7eeb
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fefd02d5-85c6-4148-b103-c2d342114f60
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 36e513f5-f051-41e8-bc9c-a2be4e30c363
+			defaultHierarchy: LocalDateTable_6feec3bd-b040-412c-8036-0a018c922397.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column previous_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fe62bdb1-dbd6-4853-aec3-d3fcb05c2eaf
+		summarizeBy: none
+		sourceColumn: previous_month
+
+		variation Variation
+			isDefault
+			relationship: dbc591aa-5fba-4f4a-9c53-20f72095a6ef
+			defaultHierarchy: LocalDateTable_77b8af9a-b726-41c9-add3-a6d5ca78ec90.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cohort_delta
+		dataType: double
+		lineageTag: 96275dc5-4025-4b1f-977b-e7f5b9372d32
+		summarizeBy: sum
+		sourceColumn: cohort_delta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repository_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 06a729f2-4732-4ac4-80f0-de4aff4a0d66
+		summarizeBy: none
+		sourceColumn: repository_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 421a382b-4ffd-4363-89b1-ec2fe650d7b4
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_value
+		dataType: int64
+		formatString: 0
+		lineageTag: fab0cf84-6919-4cd4-80cb-a246df9368dc
+		summarizeBy: sum
+		sourceColumn: current_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column previous_value
+		dataType: int64
+		formatString: 0
+		lineageTag: 98eb7155-489d-451d-a61b-b5f03c5adbe8
+		summarizeBy: sum
+		sourceColumn: previous_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column repository_delta
+		dataType: int64
+		formatString: 0
+		lineageTag: fc056431-bc5f-4063-b777-f51a1b23f8bf
+		summarizeBy: sum
+		sourceColumn: repository_delta
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_delta_share_pct
+		dataType: double
+		lineageTag: 77f97829-29b7-4567-9357-f294c5102ef1
+		summarizeBy: sum
+		sourceColumn: net_delta_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column contribution_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: deadada2-ac74-4c77-932e-f2e3f1db5529
+		summarizeBy: sum
+		sourceColumn: contribution_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_key = [metric] & " / " & FORMAT([month], "yyyy-MM")
+		lineageTag: aa6281b7-4af3-4f35-b36b-2d51388eb91b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition anomaly_repository_contributions = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    mart_anomaly_repository_contributions = Source{[Schema="mart",Item="anomaly_repository_contributions"]}[Data]
+				in
+				    mart_anomaly_repository_contributions
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

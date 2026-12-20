@@ -1,0 +1,108 @@
+table pr_created_events
+	lineageTag: 2de7e12f-7185-4975-b2ca-5cac5084f3df
+
+	column repository_id
+		dataType: int64
+		formatString: 0
+		lineageTag: af00819a-f106-4b9d-a842-418b32e70e19
+		summarizeBy: none
+		sourceColumn: repository_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pr_number
+		dataType: int64
+		formatString: 0
+		lineageTag: b1ae33fd-f32a-40ac-8f37-171c9d2440f5
+		summarizeBy: sum
+		sourceColumn: pr_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 831f5960-c90e-4902-8427-9655bbca50d2
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 57945ce4-ef66-418d-bf93-4c22d40fdc7e
+			defaultHierarchy: LocalDateTable_c5123664-09ea-4d4f-bdbe-4db18b23bfb8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2c3a3cb9-83f2-4793-b892-30fa22c8033f
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column state
+		dataType: string
+		lineageTag: c6026adf-0449-4026-a1ad-3ead7e557cdc
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column merged_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2f25e8be-ec9d-4572-8893-003ed409ddc6
+		summarizeBy: none
+		sourceColumn: merged_at
+
+		variation Variation
+			isDefault
+			relationship: f7cfc660-2ba0-4594-8ed2-9ed07af96296
+			defaultHierarchy: LocalDateTable_5a70d243-244e-49f8-9d61-7c5e60c810d5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_record_present
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a7c74068-a0ea-4a47-a5f6-03b2bf246055
+		summarizeBy: none
+		sourceColumn: review_record_present
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_review_events
+		dataType: int64
+		formatString: 0
+		lineageTag: 52b1a469-fc35-4bcf-83c0-351a7a18bea7
+		summarizeBy: sum
+		sourceColumn: num_review_events
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_reviewers
+		dataType: int64
+		formatString: 0
+		lineageTag: f5874427-a574-486d-b195-cb434cf44e3e
+		summarizeBy: sum
+		sourceColumn: num_reviewers
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pr_created_events = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    mart_pr_created_events = Source{[Schema="mart",Item="pr_created_events"]}[Data]
+				in
+				    mart_pr_created_events
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

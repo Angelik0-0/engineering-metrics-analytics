@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "engineering_metrics_pbip"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a0a45a3b-6f3d-45f7-99d7-630584c95d4d"
+  }
+}

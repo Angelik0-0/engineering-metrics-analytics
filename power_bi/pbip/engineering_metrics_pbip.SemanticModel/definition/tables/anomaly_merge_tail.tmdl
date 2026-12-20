@@ -1,0 +1,165 @@
+table anomaly_merge_tail
+	lineageTag: 378e5969-34e7-4cb6-b0e1-787a47a76cf8
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 24c70fdc-6ef6-4c1d-ad0f-1c6875aab8a9
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 946eeca3-c9d1-492c-883d-ef051517cffc
+			defaultHierarchy: LocalDateTable_1b36a3a8-091b-4532-9c6a-5abdc56aa627.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column previous_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8cea49d3-11e7-4df9-8039-a34b7af70f0c
+		summarizeBy: none
+		sourceColumn: previous_month
+
+		variation Variation
+			isDefault
+			relationship: 2dcabb83-fe80-4655-ad18-9520b282f3ea
+			defaultHierarchy: LocalDateTable_8e075137-670a-4837-a2d6-10dac77247be.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cutoff_hours
+		dataType: double
+		lineageTag: 9f6d78c4-5f5a-4e28-96da-9b62d21753b0
+		summarizeBy: sum
+		sourceColumn: cutoff_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column current_p90_hours
+		dataType: double
+		lineageTag: 399ac8d4-2630-4f78-91b2-dd5c26192731
+		summarizeBy: sum
+		sourceColumn: current_p90_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repository_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3278709c-8868-46c6-a93a-1f16a62bd9ed
+		summarizeBy: none
+		sourceColumn: repository_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 6faee4cd-9c79-4850-9993-25a8fd770e75
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column previous_valid
+		dataType: int64
+		formatString: 0
+		lineageTag: 31fd942b-3857-4145-b351-3771187018c3
+		summarizeBy: sum
+		sourceColumn: previous_valid
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_valid
+		dataType: int64
+		formatString: 0
+		lineageTag: d8c9871b-7cba-4be2-98e3-f9260ed23f17
+		summarizeBy: sum
+		sourceColumn: current_valid
+
+		annotation SummarizationSetBy = Automatic
+
+	column previous_tail
+		dataType: int64
+		formatString: 0
+		lineageTag: 814da83e-0450-4e82-ac90-3dff5c191512
+		summarizeBy: sum
+		sourceColumn: previous_tail
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_tail
+		dataType: int64
+		formatString: 0
+		lineageTag: a07b2835-cde6-4901-a830-30b422496a8c
+		summarizeBy: sum
+		sourceColumn: current_tail
+
+		annotation SummarizationSetBy = Automatic
+
+	column tail_count_delta
+		dataType: int64
+		formatString: 0
+		lineageTag: 48676002-1bc8-4d11-9bb0-628679b0666d
+		summarizeBy: sum
+		sourceColumn: tail_count_delta
+
+		annotation SummarizationSetBy = Automatic
+
+	column previous_tail_pct
+		dataType: double
+		lineageTag: 1f4f88bc-33c7-4bee-9d16-5a37355201f5
+		summarizeBy: sum
+		sourceColumn: previous_tail_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column current_tail_pct
+		dataType: double
+		lineageTag: 858a970e-aa85-4abb-a23d-68dd962ebeab
+		summarizeBy: sum
+		sourceColumn: current_tail_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tail_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: ed0a9f97-e979-4036-a3b1-56dd2fcb81c0
+		summarizeBy: sum
+		sourceColumn: tail_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_key = "p90_merge_hours / " & FORMAT([month], "yyyy-MM")
+		lineageTag: c9e62b74-820b-49a7-b79e-13516cb7f34e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition anomaly_merge_tail = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    mart_anomaly_merge_tail = Source{[Schema="mart",Item="anomaly_merge_tail"]}[Data]
+				in
+				    mart_anomaly_merge_tail
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,108 @@
+table dim_repository
+	lineageTag: 3d792352-d28c-4765-a5b6-b34b73da6e4c
+
+	column repository_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bcb19392-ebf0-49fc-baa5-3f67ac25afeb
+		summarizeBy: none
+		sourceColumn: repository_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 7eceaeee-8466-48b8-94fa-536dde2e31ba
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column repo_resolved_name
+		dataType: string
+		lineageTag: 9eb3f0fd-fc0a-42fc-b569-c6b7656532f4
+		summarizeBy: none
+		sourceColumn: repo_resolved_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column owner_name
+		dataType: string
+		lineageTag: 52bb77b1-6a66-494d-8d0b-73dc13ea49f4
+		summarizeBy: none
+		sourceColumn: owner_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column language
+		dataType: string
+		lineageTag: bd4f496b-218a-4104-9788-77a0ab0de006
+		summarizeBy: none
+		sourceColumn: language
+
+		annotation SummarizationSetBy = Automatic
+
+	column owner_type
+		dataType: string
+		lineageTag: a1b85289-5ec9-4e51-8d52-a6ac246f7b4e
+		summarizeBy: none
+		sourceColumn: owner_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column archived
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 68dda0a7-63c5-417a-9370-26d9f7c223ac
+		summarizeBy: none
+		sourceColumn: archived
+
+		annotation SummarizationSetBy = Automatic
+
+	column disabled
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: add6b618-6556-4a2d-9ca4-500b2c67df61
+		summarizeBy: none
+		sourceColumn: disabled
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_cohort
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b723a363-d6a3-4596-b6a9-cf9235a96ea6
+		summarizeBy: none
+		sourceColumn: in_cohort
+
+		annotation SummarizationSetBy = Automatic
+
+	column band
+		dataType: string
+		lineageTag: 25ef4cf2-d63f-48ef-8ed6-c6f9d519734d
+		summarizeBy: none
+		sourceColumn: band
+
+		annotation SummarizationSetBy = Automatic
+
+	column selection_reason
+		dataType: string
+		lineageTag: f606b48d-da4d-4502-bd16-87b906b2964e
+		summarizeBy: none
+		sourceColumn: selection_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_repository = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    mart_dim_repository = Source{[Schema="mart",Item="dim_repository"]}[Data]
+				in
+				    mart_dim_repository
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

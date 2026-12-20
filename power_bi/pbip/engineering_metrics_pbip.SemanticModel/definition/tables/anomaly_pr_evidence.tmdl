@@ -1,0 +1,113 @@
+table anomaly_pr_evidence
+	lineageTag: 94bccb02-6d3c-40e3-9fa7-b57bbeed5fc9
+
+	column flagged_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3165e3a8-7b84-4830-88de-463ec602c5e9
+		summarizeBy: none
+		sourceColumn: flagged_month
+
+		variation Variation
+			isDefault
+			relationship: 7a9664f8-c64c-462d-8b38-f88057c4f5c9
+			defaultHierarchy: LocalDateTable_fb721e55-bd87-42e8-a214-0f896dd9a39a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column repository_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0425935e-f306-42f9-a9ab-2b2ad14dbc93
+		summarizeBy: none
+		sourceColumn: repository_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pr_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d95166a-d47b-434c-af9d-978591395d83
+		summarizeBy: sum
+		sourceColumn: pr_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4035aecc-59e1-4ab0-b184-d972b67d755f
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 118a21a6-68cb-49cb-885d-50294cfcaadd
+			defaultHierarchy: LocalDateTable_fa596ec5-a565-49e7-92c9-57e61fdb4943.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column merged_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d6d06677-27d4-4b35-bb1a-5da4fa28b9f5
+		summarizeBy: none
+		sourceColumn: merged_at
+
+		variation Variation
+			isDefault
+			relationship: 09f764a4-223d-476e-833a-55c20d7cb0d4
+			defaultHierarchy: LocalDateTable_46580f3d-d25b-4f6b-a99f-4fd96d555c20.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column merge_hours
+		dataType: double
+		lineageTag: 05a51858-5723-4fce-a371-7087f077add3
+		summarizeBy: sum
+		sourceColumn: merge_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cutoff_hours
+		dataType: double
+		lineageTag: ac661f80-90f7-486b-be69-06da58e2c551
+		summarizeBy: sum
+		sourceColumn: cutoff_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tail_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: f708c060-53f6-49f6-9e75-80ddb593c300
+		summarizeBy: sum
+		sourceColumn: tail_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_key = "p90_merge_hours / " & FORMAT([flagged_month], "yyyy-MM")
+		lineageTag: 44c78c81-807b-4660-bae1-ccd3d68e7409
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition anomaly_pr_evidence = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    mart_anomaly_pr_evidence = Source{[Schema="mart",Item="anomaly_pr_evidence"]}[Data]
+				in
+				    mart_anomaly_pr_evidence
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

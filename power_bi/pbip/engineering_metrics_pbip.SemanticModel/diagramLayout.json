@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 88.982650896436255,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1960.163367486181,
+            "y": 358.59704510980544
+          },
+          "nodeIndex": "all_check_results",
+          "nodeLineageTag": "8e582a7e-1021-497b-b10c-8982dcff47ea",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1107.7803174714877,
+            "y": 345.92073949211209
+          },
+          "nodeIndex": "anomaly_activity_events",
+          "nodeLineageTag": "ba05afaf-6694-42da-80bb-4d857a887320",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 543.79156142028955
+          },
+          "nodeIndex": "anomaly_merge_tail",
+          "nodeLineageTag": "378e5969-34e7-4cb6-b0e1-787a47a76cf8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 341.77782797170653,
+            "y": 596.76240859600989
+          },
+          "nodeIndex": "anomaly_pr_evidence",
+          "nodeLineageTag": "94bccb02-6d3c-40e3-9fa7-b57bbeed5fc9",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 438.78922249634275,
+            "y": -50
+          },
+          "nodeIndex": "anomaly_repository_contributions",
+          "nodeLineageTag": "30cafee8-84b4-4d1e-951e-03402191f7f9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1675.9818786646724,
+            "y": 379.4417430696501
+          },
+          "nodeIndex": "check_history",
+          "nodeLineageTag": "3263d32d-160b-4c4a-b544-2fdf417a1ac0",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2194.163367486181,
+            "y": 447.58960049960478
+          },
+          "nodeIndex": "dim_month",
+          "nodeLineageTag": "e549f0ec-c9d1-41f5-921a-1f853fa5fc1f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 634.58889908140588,
+            "y": 321.9323732901122
+          },
+          "nodeIndex": "dim_repository",
+          "nodeLineageTag": "3d792352-d28c-4765-a5b6-b34b73da6e4c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2478.163367486181,
+            "y": 397.58960049960478
+          },
+          "nodeIndex": "monthly_anomalies",
+          "nodeLineageTag": "b1611838-372e-4533-86b6-fe9da6cc39cc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 939.54781180709517,
+            "y": 652.9025287374443
+          },
+          "nodeIndex": "pr_created_events",
+          "nodeLineageTag": "2de7e12f-7185-4975-b2ca-5cac5084f3df",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 646.73668307485093,
+            "y": 821.17920099920957
+          },
+          "nodeIndex": "pr_merge_events",
+          "nodeLineageTag": "faf7df85-3bf1-44f3-abba-8e9c79de2636",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 921.2728017989715,
+            "y": -14.102735098946596
+          },
+          "nodeIndex": "repository_month_metrics",
+          "nodeLineageTag": "5c828c3a-4b5d-4639-8d85-70db632f0265",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 146.04952125785132,
+            "y": 183.03574314672812
+          },
+          "nodeIndex": "repository_reconciliation",
+          "nodeLineageTag": "e598d04d-ca65-4c27-8b79-a02b6e42cd3f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1391.7803174714873,
+            "y": 364.58215588940413
+          },
+          "nodeIndex": "run_summary",
+          "nodeLineageTag": "0c498558-fd4c-4017-ad3f-27f4416320da",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50.346892102823141,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

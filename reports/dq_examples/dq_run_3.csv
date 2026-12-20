@@ -1,0 +1,24 @@
+﻿run_id,checked_at,check_id,check_name,checked_rows,affected_rows,affected_pct,status
+3,2026-12-20T23:45:33.820645+03:00,DQ-001,Reported PR count vs review rows (all repositories),1952,71,3.637295,WARN
+3,2026-12-20T23:45:33.820645+03:00,DQ-001A,Reported PR count vs PR details (cohort),34,18,52.941176,WARN
+3,2026-12-20T23:45:33.820645+03:00,DQ-001B,PR keys missing in review source (cohort),308656,0,0.000000,PASS
+3,2026-12-20T23:45:33.820645+03:00,DQ-001C,Review keys missing in PR details (cohort),308656,0,0.000000,PASS
+3,2026-12-20T23:45:33.820645+03:00,DQ-002,Invalid CI commit SHA after schema correction,55579,0,0.000000,PASS
+3,2026-12-20T23:45:33.820645+03:00,DQ-003,CI path aggregates vs path detail,1504,0,0.000000,PASS
+3,2026-12-20T23:45:33.820645+03:00,DQ-004,Detected GitHub Actions with zero recorded runs,1194,318,26.633166,INFO
+3,2026-12-20T23:45:33.820645+03:00,DQ-005,Review and discussion event aggregate mismatch,1851,0,0.000000,PASS
+3,2026-12-20T23:45:33.820645+03:00,DQ-006,Missing Travis CI build count,1952,1952,100.000000,INFO
+3,2026-12-20T23:45:33.820645+03:00,DQ-007,Repository resolved name differs from source name,1952,1,0.051230,INFO
+3,2026-12-20T23:45:33.820645+03:00,DQ-008,Both issue discussion metrics are zero,1851,1851,100.000000,INFO
+3,2026-12-20T23:45:33.820645+03:00,DQ-009A,PR review events at source collection cap (100),683103,87,0.012736,INFO
+3,2026-12-20T23:45:33.820645+03:00,DQ-009B,CI path commit counts at collection cap (1000),1504,5,0.332447,INFO
+3,2026-12-20T23:45:33.820645+03:00,DQ-010,GitHub Actions run counts at observed maximum (40000),1952,19,0.973361,INFO
+3,2026-12-20T23:45:33.820645+03:00,DQ-011,Merged PRs without merge commit SHA,253731,253731,100.000000,INFO
+3,2026-12-20T23:45:33.820645+03:00,DQ-012,Reported commit count vs commit details (cohort),34,0,0.000000,PASS
+3,2026-12-20T23:45:33.820645+03:00,DQ-013A,Commit author login missing,329891,16453,4.987405,INFO
+3,2026-12-20T23:45:33.820645+03:00,DQ-013B,Commit committer login missing,329891,8556,2.593584,INFO
+3,2026-12-20T23:45:33.820645+03:00,DQ-014,PR merge or close date precedes creation,308656,2,0.000648,FAIL
+3,2026-12-20T23:45:33.820645+03:00,DQ-015,Merged PR with state other than closed,308656,0,0.000000,PASS
+3,2026-12-20T23:45:33.820645+03:00,DQ-016,Review event count below distinct reviewer count,683103,0,0.000000,PASS
+3,2026-12-20T23:45:33.820645+03:00,DQ-017,Source name not resolved to its repository ID,1952,0,0.000000,PASS
+3,2026-12-20T23:45:33.820645+03:00,DQ-018,Resolved name not mapped to its repository ID,1952,0,0.000000,PASS

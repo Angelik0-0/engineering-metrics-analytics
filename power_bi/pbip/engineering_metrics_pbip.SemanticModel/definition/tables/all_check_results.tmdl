@@ -1,0 +1,103 @@
+table all_check_results
+	lineageTag: 8e582a7e-1021-497b-b10c-8982dcff47ea
+
+	measure 'DQ Checks' = ```
+			
+			        COUNTROWS('all_check_results')
+			```
+		formatString: 0
+		lineageTag: d4a2ef13-d028-4c56-808b-33e165dec41d
+
+	measure 'DQ Failures' = ```
+			
+			        CALCULATE([DQ Checks], 'all_check_results'[status] = "FAIL")
+			```
+		formatString: 0
+		lineageTag: 5da4466c-4e12-4230-8bfc-f89d4b20f357
+
+	measure 'DQ Warnings' = ```
+			
+			        CALCULATE([DQ Checks], 'all_check_results'[status] = "WARN")
+			```
+		formatString: 0
+		lineageTag: b0a5c4c6-c7e3-4ab1-9840-af6790e5848b
+
+	measure 'DQ Passed' = ```
+			
+			        CALCULATE([DQ Checks], 'all_check_results'[status] = "PASS")
+			```
+		formatString: 0
+		lineageTag: 6c2c1b17-5cea-460d-8c19-1e29212bc0ce
+
+	measure 'DQ Info' = ```
+			
+			        CALCULATE([DQ Checks], 'all_check_results'[status] = "INFO")
+			```
+		formatString: 0
+		lineageTag: df4066de-60be-4a87-9934-b5b75efc54f8
+
+	column check_id
+		dataType: string
+		lineageTag: 8e19e7db-46fb-4658-a47d-ed0118a63085
+		summarizeBy: none
+		sourceColumn: check_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_name
+		dataType: string
+		lineageTag: 47d22bd6-5b3f-4d4e-a413-33578d17040e
+		summarizeBy: none
+		sourceColumn: check_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column checked_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: be76cd3d-2dfd-4856-9e42-ab629df1066f
+		summarizeBy: sum
+		sourceColumn: checked_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column affected_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b3f30ca-0511-4b95-92fa-ffffb7e3f889
+		summarizeBy: sum
+		sourceColumn: affected_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column affected_pct
+		dataType: double
+		lineageTag: 5ad66ce5-c80a-4e83-88f2-d96c4706fac7
+		summarizeBy: sum
+		sourceColumn: affected_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column status
+		dataType: string
+		lineageTag: c8b31052-f271-43e9-80c8-19f226bc3efd
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition all_check_results = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    dq_all_check_results = Source{[Schema="dq",Item="all_check_results"]}[Data]
+				in
+				    dq_all_check_results
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

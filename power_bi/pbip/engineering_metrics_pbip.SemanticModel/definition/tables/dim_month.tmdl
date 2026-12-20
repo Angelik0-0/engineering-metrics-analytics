@@ -1,0 +1,67 @@
+table dim_month
+	lineageTag: e549f0ec-c9d1-41f5-921a-1f853fa5fc1f
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a7cddcef-7dbc-4408-8c59-96439ae8bd2b
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 7c3e1643-bf3a-4c7c-b70a-2906be4f1a39
+			defaultHierarchy: LocalDateTable_e68cc071-2171-4d2f-88c1-04bdb7df9e5e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: eaa2adf2-a167-44cb-a30c-39a5722a4e47
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 214f7d73-cce8-408c-b110-e0e768b90ecc
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: cad94131-64bd-41e7-9bba-75392777bce0
+		summarizeBy: sum
+		sourceColumn: quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_label
+		dataType: string
+		lineageTag: 83dcdb14-cb7c-4c0e-bfe6-21c86fe20fc0
+		summarizeBy: none
+		sourceColumn: month_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_month = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    mart_dim_month = Source{[Schema="mart",Item="dim_month"]}[Data]
+				in
+				    mart_dim_month
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

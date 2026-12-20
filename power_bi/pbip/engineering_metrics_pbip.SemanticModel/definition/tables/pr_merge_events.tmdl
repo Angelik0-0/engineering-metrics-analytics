@@ -1,0 +1,127 @@
+table pr_merge_events
+	lineageTag: faf7df85-3bf1-44f3-abba-8e9c79de2636
+
+	measure 'Valid Merge Durations' = ```
+			
+			        COUNT('pr_merge_events'[merge_hours])
+			```
+		formatString: 0
+		lineageTag: 83a0e8c6-5001-4190-adb4-70e2f31480fe
+
+	measure 'Invalid Merge Durations' = ```
+			
+			        COUNTROWS('pr_merge_events') - [Valid Merge Durations]
+			```
+		formatString: 0
+		lineageTag: bbc453bb-df99-4519-9fc6-42a187601e07
+
+	measure 'Average Merge Hours' = ```
+			
+			        AVERAGE('pr_merge_events'[merge_hours])
+			```
+		lineageTag: e6ac1098-a4d2-4e13-8a7e-390814c44f6f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Merge Hours' = ```
+			
+			        VAR ValidEvents = FILTER('pr_merge_events', NOT ISBLANK('pr_merge_events'[merge_hours]))
+			        RETURN
+			            IF(COUNTROWS(ValidEvents) > 0,
+			               PERCENTILEX.INC(ValidEvents, 'pr_merge_events'[merge_hours], 0.5))
+			```
+		lineageTag: 60c83dbf-8b2a-4db3-bbbc-4e02a444d412
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P90 Merge Hours' = ```
+			
+			        VAR ValidEvents = FILTER('pr_merge_events', NOT ISBLANK('pr_merge_events'[merge_hours]))
+			        RETURN
+			            IF(COUNTROWS(ValidEvents) > 0,
+			               PERCENTILEX.INC(ValidEvents, 'pr_merge_events'[merge_hours], 0.9))
+			```
+		lineageTag: dde59066-1fe9-4f00-a69a-877afae5123c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repository_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 51dff84d-a757-4133-a0c9-79db09f68909
+		summarizeBy: none
+		sourceColumn: repository_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pr_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 4aababda-2014-462b-b841-b2cde399f789
+		summarizeBy: sum
+		sourceColumn: pr_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ba3ec2e1-4a85-4e6b-8082-758e5e8dc139
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: 7b1d97f9-1d8e-4ddb-b27a-9a2cc0f81da9
+			defaultHierarchy: LocalDateTable_66bbe05d-2711-40e3-b07e-f4b4d2983b8f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column merged_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 022d350a-035c-44ca-b8ef-08df26a7844c
+		summarizeBy: none
+		sourceColumn: merged_at
+
+		variation Variation
+			isDefault
+			relationship: 2717d2e3-6731-4575-8952-c51819d1f0cc
+			defaultHierarchy: LocalDateTable_8660f3ca-1e77-4958-9c8d-5bc2890f8669.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ff3dadd5-eefb-4d34-bf5e-ce4d47f285a6
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column merge_hours
+		dataType: double
+		lineageTag: 4ff8927a-b011-4e70-a24b-53ca542558ef
+		summarizeBy: sum
+		sourceColumn: merge_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition pr_merge_events = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    mart_pr_merge_events = Source{[Schema="mart",Item="pr_merge_events"]}[Data]
+				in
+				    mart_pr_merge_events
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

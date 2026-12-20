@@ -1,0 +1,38 @@
+# Raw data and generated files
+/data/raw/
+/data/prepared/
+/reports/dq/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE and local operating system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Database credentials and dumps
+.env
+.env.*
+!.env.example
+.pgpass
+pgpass.conf
+*.dump
+*.backup
+
+# Power BI local cache and binary report copies
+**/.pbi/
+*.pbix
+*.pbit
+*.abf
+
+# Local archives
+*.zip
+*.7z

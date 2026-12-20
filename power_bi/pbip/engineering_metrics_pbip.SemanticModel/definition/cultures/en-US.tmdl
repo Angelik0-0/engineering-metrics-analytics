@@ -1,0 +1,1348 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dim_repository.full_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_repository",
+			          "ConceptualProperty": "full_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Репозиторий": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Репозиторий в детализации": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Репозиторий для анализа P90": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_repository.band": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_repository",
+			          "ConceptualProperty": "band"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Группа активности по PR": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Группа активности": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_repository.owner_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_repository",
+			          "ConceptualProperty": "owner_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Владелец GitHub": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_repository.language": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_repository",
+			          "ConceptualProperty": "language"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Язык": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_month_metrics.pr_created": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_month_metrics",
+			          "ConceptualProperty": "PR Created"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Создано PR": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_month_metrics.pr_merged": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_month_metrics",
+			          "ConceptualProperty": "PR Merged"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Слито PR": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_month_metrics.commits_total": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_month_metrics",
+			          "ConceptualProperty": "Commits Total"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Коммиты": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_month_metrics.ci_commits": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_month_metrics",
+			          "ConceptualProperty": "CI Commits"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Уникальные коммиты в источнике CI": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_month_metrics.ci_path_changes": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_month_metrics",
+			          "ConceptualProperty": "CI Path Changes"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Изменения файлов CI": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_month_metrics.recorded_review_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_month_metrics",
+			          "ConceptualProperty": "Recorded Review Share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Доля PR с ревью": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "PR с ревью": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_month_metrics.review_coverage": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_month_metrics",
+			          "ConceptualProperty": "Review Coverage"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Покрытие источником": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Покрытие строками ревью": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_month_metrics.merged_share_at_snapshot": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_month_metrics",
+			          "ConceptualProperty": "Merged Share at Snapshot"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Доля слитых на дату выгрузки": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pr_merge_events.p90_merge_hours": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pr_merge_events",
+			          "ConceptualProperty": "P90 Merge Hours"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P90 слияния, ч": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "P90": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pr_merge_events.valid_merge_durations": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pr_merge_events",
+			          "ConceptualProperty": "Valid Merge Durations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Корректные интервалы": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Учтено слияний": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pr_merge_events.median_merge_hours": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pr_merge_events",
+			          "ConceptualProperty": "Median Merge Hours"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Медиана слияния, ч": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Медиана": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pr_merge_events.average_merge_hours": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pr_merge_events",
+			          "ConceptualProperty": "Average Merge Hours"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Среднее время, ч": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "pr_merge_events.invalid_merge_durations": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "pr_merge_events",
+			          "ConceptualProperty": "Invalid Merge Durations"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Исключенные интервалы": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Исключено": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_month.month_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_month",
+			          "ConceptualProperty": "month_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Месяц": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Период по месяцам": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "anomaly_activity_events.event_at": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "anomaly_activity_events",
+			          "ConceptualProperty": "event_at"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Дата и время": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "anomaly_activity_events.event_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "anomaly_activity_events",
+			          "ConceptualProperty": "event_key"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Номер PR или SHA коммита": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "monthly_anomalies.case_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "monthly_anomalies",
+			          "ConceptualProperty": "case_key"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "P90 времени слияния": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Создание PR и коммиты": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "anomaly_pr_evidence.pr_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "anomaly_pr_evidence",
+			          "ConceptualProperty": "pr_number"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "№ PR": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "anomaly_pr_evidence.created_at": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "anomaly_pr_evidence",
+			          "ConceptualProperty": "created_at"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Создан": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "anomaly_pr_evidence.merged_at": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "anomaly_pr_evidence",
+			          "ConceptualProperty": "merged_at"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Слит": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "run_summary.run_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "run_summary",
+			          "ConceptualProperty": "run_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "№": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Номер запуска": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "run_summary.checked_at": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "run_summary",
+			          "ConceptualProperty": "checked_at"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Дата и время": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "run_summary.passed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "run_summary",
+			          "ConceptualProperty": "passed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PASS": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "run_summary.info": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "run_summary",
+			          "ConceptualProperty": "info"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "INFO": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "run_summary.warnings": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "run_summary",
+			          "ConceptualProperty": "warnings"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "WARN": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "run_summary.failures": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "run_summary",
+			          "ConceptualProperty": "failures"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "FAIL": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "run_summary.dq_runs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "run_summary",
+			          "ConceptualProperty": "DQ Runs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Запусков мониторинга": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.check_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "check_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Код": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Статус": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.check_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "check_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Проверка в источнике": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.checked_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "checked_rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Проверено": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.affected_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "affected_rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Затронуто": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.affected_pct": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "affected_pct"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Доля, %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.dq_checks": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "DQ Checks"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Проверок": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.dq_warnings": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "DQ Warnings"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Предупреждения · WARN": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.dq_info": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "DQ Info"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Информация · INFO": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.dq_failures": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "DQ Failures"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ошибки · FAIL": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "all_check_results.dq_passed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "all_check_results",
+			          "ConceptualProperty": "DQ Passed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Успешно · PASS": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_history.status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_history",
+			          "ConceptualProperty": "status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Статус в журнале": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Статус": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_history.run_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_history",
+			          "ConceptualProperty": "run_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "№": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_history.check_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_history",
+			          "ConceptualProperty": "check_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Код": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_history.checked_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_history",
+			          "ConceptualProperty": "checked_rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Проверено": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_history.affected_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_history",
+			          "ConceptualProperty": "affected_rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Затронуто": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_history.affected_pct": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_history",
+			          "ConceptualProperty": "affected_pct"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Доля, %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_reconciliation.full_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_reconciliation",
+			          "ConceptualProperty": "full_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Репозиторий": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Репозиторий для сверки": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_reconciliation.reported_prs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_reconciliation",
+			          "ConceptualProperty": "reported_prs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PR всего": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_reconciliation.review_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_reconciliation",
+			          "ConceptualProperty": "review_rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Строк ревью": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_reconciliation.review_gap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_reconciliation",
+			          "ConceptualProperty": "review_gap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Δ ревью": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_reconciliation.detail_prs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_reconciliation",
+			          "ConceptualProperty": "detail_prs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "PR в деталях": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_reconciliation.detail_pr_gap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_reconciliation",
+			          "ConceptualProperty": "detail_pr_gap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Δ PR": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_reconciliation.reported_commits": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_reconciliation",
+			          "ConceptualProperty": "reported_commits"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Все коммиты": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_reconciliation.detail_commits": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_reconciliation",
+			          "ConceptualProperty": "detail_commits"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "В деталях": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "repository_reconciliation.commit_gap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "repository_reconciliation",
+			          "ConceptualProperty": "commit_gap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Δ коммитов": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

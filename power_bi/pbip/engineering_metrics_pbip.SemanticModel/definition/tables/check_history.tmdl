@@ -1,0 +1,77 @@
+table check_history
+	lineageTag: 3263d32d-160b-4c4a-b544-2fdf417a1ac0
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 34da55db-7bd8-439f-9a01-d8a30ebf12c1
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_id
+		dataType: string
+		lineageTag: 65bbb423-f38d-4e25-9b89-152e5a897e95
+		summarizeBy: none
+		sourceColumn: check_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_name
+		dataType: string
+		lineageTag: b9a22fd6-8639-4b4d-8218-d4da6567e7dc
+		summarizeBy: none
+		sourceColumn: check_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column checked_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 923c6902-cc36-488d-97e7-17f45beb0fac
+		summarizeBy: sum
+		sourceColumn: checked_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column affected_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 87191096-ba8d-4ac9-abdd-5ea5a9dc0f27
+		summarizeBy: sum
+		sourceColumn: affected_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column affected_pct
+		dataType: double
+		lineageTag: 08b4a849-cfb1-4f1f-8a3d-35d71743cf35
+		summarizeBy: sum
+		sourceColumn: affected_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column status
+		dataType: string
+		lineageTag: 6007054d-71a5-4e2f-8fb4-1df890fcdb04
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition check_history = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    dq_check_history = Source{[Schema="dq",Item="check_history"]}[Data]
+				in
+				    dq_check_history
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,130 @@
+table monthly_anomalies
+	lineageTag: b1611838-372e-4533-86b6-fe9da6cc39cc
+
+	column metric
+		dataType: string
+		lineageTag: 31bde82b-88df-45f5-9adc-c4de43955999
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 756c4468-0e45-46ed-90d4-b06e818dc1f6
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: 3d3578c3-4b9a-4e74-9d23-e59978f00b1d
+			defaultHierarchy: LocalDateTable_d7bd40b5-7402-48a5-b4ce-278e3c259671.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column previous_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 00ff61cf-2f6b-4bd4-a50f-0b559896b31d
+		summarizeBy: none
+		sourceColumn: previous_month
+
+		variation Variation
+			isDefault
+			relationship: 20723840-f393-4441-b226-df79534d5ead
+			defaultHierarchy: LocalDateTable_45a27021-d3aa-4dd1-a631-70469b7f4da6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column current_value
+		dataType: double
+		lineageTag: e278078e-1fbc-458f-861f-6c14ad5d41f9
+		summarizeBy: sum
+		sourceColumn: current_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column previous_value
+		dataType: double
+		lineageTag: 9e7e021f-7422-4361-9d34-167ca5d85a4e
+		summarizeBy: sum
+		sourceColumn: previous_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delta
+		dataType: double
+		lineageTag: 41f3e055-d3c8-4e24-8221-17c067b00c42
+		summarizeBy: sum
+		sourceColumn: delta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column change_pct
+		dataType: double
+		lineageTag: ec1a576f-bc09-4b2d-954b-feafd1e6f17b
+		summarizeBy: sum
+		sourceColumn: change_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column direction
+		dataType: string
+		lineageTag: 36aa7e5c-04d4-4738-a4aa-2da372537d5a
+		summarizeBy: none
+		sourceColumn: direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_delta
+		dataType: double
+		lineageTag: e8efcb75-6d95-44bc-8313-8c11291f90c1
+		summarizeBy: sum
+		sourceColumn: min_delta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_pct
+		dataType: double
+		lineageTag: 435c8e62-3883-4fbb-9410-d02e6d85bc17
+		summarizeBy: sum
+		sourceColumn: min_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column case_key = [metric] & " / " & FORMAT([month], "yyyy-MM")
+		lineageTag: 5f26fb40-2891-40b4-9d09-7f69434e85d9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition monthly_anomalies = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    mart_monthly_anomalies = Source{[Schema="mart",Item="monthly_anomalies"]}[Data]
+				in
+				    mart_monthly_anomalies
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

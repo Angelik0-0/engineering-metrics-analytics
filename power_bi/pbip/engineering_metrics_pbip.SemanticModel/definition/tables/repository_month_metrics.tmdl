@@ -1,0 +1,252 @@
+table repository_month_metrics
+	lineageTag: 5c828c3a-4b5d-4639-8d85-70db632f0265
+
+	measure 'PR Created' = ```
+			
+			        SUM('repository_month_metrics'[prs_created])
+			```
+		formatString: 0
+		lineageTag: 0f19bf7e-4efd-475d-8940-3a27b3f87ffe
+
+	measure 'PR Merged' = ```
+			
+			        SUM('repository_month_metrics'[prs_merged])
+			```
+		formatString: 0
+		lineageTag: 4511241d-1df0-41b2-8216-7905fe3a8bca
+
+	measure 'Commits Total' = ```
+			
+			        SUM('repository_month_metrics'[commits])
+			```
+		formatString: 0
+		lineageTag: 5744e03b-6a93-464a-8b4a-c0f0b25356c5
+
+	measure 'Review Coverage' = ```
+			
+			        DIVIDE(SUM('repository_month_metrics'[review_records]), [PR Created])
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bda2f6bc-8c56-4d3a-aa9d-494fca2a234b
+
+		changedProperty = IsHidden
+
+	measure 'Recorded Review Share' = ```
+			
+			        DIVIDE(SUM('repository_month_metrics'[reviewed_prs]), SUM('repository_month_metrics'[review_records]))
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3ed658d5-610d-4c63-a2b7-73dc6bf74804
+
+	measure 'Merged Share at Snapshot' = ```
+			
+			        DIVIDE(SUM('repository_month_metrics'[created_prs_merged_snapshot]), [PR Created])
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3ddfbab2-8434-465a-8fb8-7947b9dbe86c
+
+	measure 'CI Path Changes' = ```
+			
+			        SUM('repository_month_metrics'[ci_path_change_records])
+			```
+		formatString: 0
+		lineageTag: 45fe3df5-fe81-4a5a-87ee-c1dbebcffc43
+
+	measure 'CI Commits' = ```
+			
+			        SUM('repository_month_metrics'[unique_ci_commits])
+			```
+		formatString: 0
+		lineageTag: acd7ed8f-5958-4805-9b0f-9ae69c11f4d7
+
+	column repository_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d5921233-c50b-4eb8-9967-53f306917d62
+		summarizeBy: none
+		sourceColumn: repository_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c0880df1-7fda-4596-95c7-c799bf529e95
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column prs_created
+		dataType: int64
+		formatString: 0
+		lineageTag: 89046122-94bd-443b-b28e-5ca42bf1bfc5
+		summarizeBy: sum
+		sourceColumn: prs_created
+
+		annotation SummarizationSetBy = Automatic
+
+	column prs_merged
+		dataType: int64
+		formatString: 0
+		lineageTag: c17a3fcd-7684-4e1e-9eca-9bd6713531d6
+		summarizeBy: sum
+		sourceColumn: prs_merged
+
+		annotation SummarizationSetBy = Automatic
+
+	column commits
+		dataType: int64
+		formatString: 0
+		lineageTag: fb2c68e8-d169-4d7f-9436-7923bd31eff8
+		summarizeBy: sum
+		sourceColumn: commits
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_prs_merged_snapshot
+		dataType: int64
+		formatString: 0
+		lineageTag: 347e6480-856e-4e72-83b7-b46435e22dd8
+		summarizeBy: sum
+		sourceColumn: created_prs_merged_snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_records
+		dataType: int64
+		formatString: 0
+		lineageTag: a68ce05d-dd2a-46c7-9205-193a7c9928fe
+		summarizeBy: sum
+		sourceColumn: review_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewed_prs
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d52ae12-253f-4da6-9b68-38d9a5400ef6
+		summarizeBy: sum
+		sourceColumn: reviewed_prs
+
+		annotation SummarizationSetBy = Automatic
+
+	column zero_review_events_prs
+		dataType: int64
+		formatString: 0
+		lineageTag: a462d96b-48e1-43d8-a786-2e68cea60113
+		summarizeBy: sum
+		sourceColumn: zero_review_events_prs
+
+		annotation SummarizationSetBy = Automatic
+
+	column missing_review_records
+		dataType: int64
+		formatString: 0
+		lineageTag: 819d778a-cda0-4856-bc07-a9bab85cfa84
+		summarizeBy: sum
+		sourceColumn: missing_review_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_record_coverage_pct
+		dataType: double
+		lineageTag: 3fc358c8-6676-44a3-9a27-5f1e93da1c0f
+		summarizeBy: sum
+		sourceColumn: review_record_coverage_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recorded_review_pct
+		dataType: double
+		lineageTag: 53ebb79a-462f-4651-b5bd-51c45cc51bc6
+		summarizeBy: sum
+		sourceColumn: recorded_review_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column created_pr_merge_snapshot_pct
+		dataType: double
+		lineageTag: 2d526a35-4b4f-4716-a0ff-9a13b59e90a0
+		summarizeBy: sum
+		sourceColumn: created_pr_merge_snapshot_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valid_merge_durations
+		dataType: int64
+		formatString: 0
+		lineageTag: cbcec50a-46d4-4d74-b3ca-e0039c09b320
+		summarizeBy: sum
+		sourceColumn: valid_merge_durations
+
+		annotation SummarizationSetBy = Automatic
+
+	column invalid_merge_durations
+		dataType: int64
+		formatString: 0
+		lineageTag: 28276269-b79f-4229-86b9-573fdd1b5539
+		summarizeBy: sum
+		sourceColumn: invalid_merge_durations
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_merge_hours
+		dataType: double
+		lineageTag: 61f3ea00-9c4f-4534-bc22-5ff730e63767
+		summarizeBy: sum
+		sourceColumn: median_merge_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column p90_merge_hours
+		dataType: double
+		lineageTag: c5c0066e-954a-446d-8863-9ebc0cb68ddb
+		summarizeBy: sum
+		sourceColumn: p90_merge_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_path_change_records
+		dataType: int64
+		formatString: 0
+		lineageTag: 84032853-be3c-49ce-9a13-a2f2fcf9b423
+		summarizeBy: sum
+		sourceColumn: ci_path_change_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_ci_commits
+		dataType: int64
+		formatString: 0
+		lineageTag: 46e061c8-84e1-4b8a-a006-1e898087deee
+		summarizeBy: sum
+		sourceColumn: unique_ci_commits
+
+		annotation SummarizationSetBy = Automatic
+
+	partition repository_month_metrics = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    mart_repository_month_metrics = Source{[Schema="mart",Item="repository_month_metrics"]}[Data]
+				in
+				    mart_repository_month_metrics
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

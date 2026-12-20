@@ -1,0 +1,51 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_repository","dim_month","repository_month_metrics","pr_created_events","pr_merge_events","monthly_anomalies","anomaly_repository_contributions","anomaly_merge_tail","anomaly_activity_events","anomaly_pr_evidence","all_check_results","repository_reconciliation","run_summary","check_history"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table dim_repository
+ref table dim_month
+ref table DateTableTemplate_89d5b016-5b05-4b62-9339-33aceb71456d
+ref table LocalDateTable_e68cc071-2171-4d2f-88c1-04bdb7df9e5e
+ref table repository_month_metrics
+ref table pr_created_events
+ref table LocalDateTable_c5123664-09ea-4d4f-bdbe-4db18b23bfb8
+ref table LocalDateTable_5a70d243-244e-49f8-9d61-7c5e60c810d5
+ref table pr_merge_events
+ref table LocalDateTable_66bbe05d-2711-40e3-b07e-f4b4d2983b8f
+ref table LocalDateTable_8660f3ca-1e77-4958-9c8d-5bc2890f8669
+ref table monthly_anomalies
+ref table LocalDateTable_d7bd40b5-7402-48a5-b4ce-278e3c259671
+ref table LocalDateTable_45a27021-d3aa-4dd1-a631-70469b7f4da6
+ref table anomaly_repository_contributions
+ref table LocalDateTable_6feec3bd-b040-412c-8036-0a018c922397
+ref table LocalDateTable_77b8af9a-b726-41c9-add3-a6d5ca78ec90
+ref table anomaly_merge_tail
+ref table LocalDateTable_1b36a3a8-091b-4532-9c6a-5abdc56aa627
+ref table LocalDateTable_8e075137-670a-4837-a2d6-10dac77247be
+ref table anomaly_activity_events
+ref table LocalDateTable_22f8b20d-8084-4838-8d19-b282fd04c5b9
+ref table LocalDateTable_6346b16b-b997-4612-8d4b-bb0439616baf
+ref table LocalDateTable_6abfa634-258a-482d-92a7-98fa7a0e21a1
+ref table anomaly_pr_evidence
+ref table LocalDateTable_fb721e55-bd87-42e8-a214-0f896dd9a39a
+ref table LocalDateTable_fa596ec5-a565-49e7-92c9-57e61fdb4943
+ref table LocalDateTable_46580f3d-d25b-4f6b-a99f-4fd96d555c20
+ref table all_check_results
+ref table repository_reconciliation
+ref table run_summary
+ref table LocalDateTable_fa7306e8-97bc-4fa8-8295-8cd6b8b2bda8
+ref table check_history
+
+ref cultureInfo en-US
+

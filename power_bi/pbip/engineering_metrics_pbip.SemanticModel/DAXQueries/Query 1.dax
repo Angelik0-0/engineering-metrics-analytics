@@ -1,0 +1,87 @@
+DEFINE
+
+    MEASURE 'repository_month_metrics'[PR Created] =
+        SUM('repository_month_metrics'[prs_created])
+
+    MEASURE 'repository_month_metrics'[PR Merged] =
+        SUM('repository_month_metrics'[prs_merged])
+
+    MEASURE 'repository_month_metrics'[Commits Total] =
+        SUM('repository_month_metrics'[commits])
+
+    MEASURE 'repository_month_metrics'[Review Coverage] =
+        DIVIDE(SUM('repository_month_metrics'[review_records]), [PR Created])
+
+    MEASURE 'repository_month_metrics'[Recorded Review Share] =
+        DIVIDE(SUM('repository_month_metrics'[reviewed_prs]), SUM('repository_month_metrics'[review_records]))
+
+    MEASURE 'repository_month_metrics'[Merged Share at Snapshot] =
+        DIVIDE(SUM('repository_month_metrics'[created_prs_merged_snapshot]), [PR Created])
+
+    MEASURE 'pr_merge_events'[Valid Merge Durations] =
+        COUNT('pr_merge_events'[merge_hours])
+
+    MEASURE 'pr_merge_events'[Invalid Merge Durations] =
+        COUNTROWS('pr_merge_events') - [Valid Merge Durations]
+
+    MEASURE 'pr_merge_events'[Average Merge Hours] =
+        AVERAGE('pr_merge_events'[merge_hours])
+
+    MEASURE 'pr_merge_events'[Median Merge Hours] =
+        VAR ValidEvents = FILTER('pr_merge_events', NOT ISBLANK('pr_merge_events'[merge_hours]))
+        RETURN
+            IF(COUNTROWS(ValidEvents) > 0,
+               PERCENTILEX.INC(ValidEvents, 'pr_merge_events'[merge_hours], 0.5))
+
+    MEASURE 'pr_merge_events'[P90 Merge Hours] =
+        VAR ValidEvents = FILTER('pr_merge_events', NOT ISBLANK('pr_merge_events'[merge_hours]))
+        RETURN
+            IF(COUNTROWS(ValidEvents) > 0,
+               PERCENTILEX.INC(ValidEvents, 'pr_merge_events'[merge_hours], 0.9))
+
+    MEASURE 'repository_month_metrics'[CI Path Changes] =
+        SUM('repository_month_metrics'[ci_path_change_records])
+
+    MEASURE 'repository_month_metrics'[CI Commits] =
+        SUM('repository_month_metrics'[unique_ci_commits])
+
+    MEASURE 'all_check_results'[DQ Checks] =
+        COUNTROWS('all_check_results')
+
+    MEASURE 'all_check_results'[DQ Failures] =
+        CALCULATE([DQ Checks], 'all_check_results'[status] = "FAIL")
+
+    MEASURE 'all_check_results'[DQ Warnings] =
+        CALCULATE([DQ Checks], 'all_check_results'[status] = "WARN")
+
+    MEASURE 'run_summary'[DQ Runs] =
+        COUNTROWS('run_summary')
+
+    MEASURE 'all_check_results'[DQ Passed] =
+        CALCULATE([DQ Checks], 'all_check_results'[status] = "PASS")
+
+    MEASURE 'all_check_results'[DQ Info] =
+        CALCULATE([DQ Checks], 'all_check_results'[status] = "INFO")
+
+EVALUATE
+ROW(
+    "PR Created", [PR Created],
+    "PR Merged", [PR Merged],
+    "Commits Total", [Commits Total],
+    "Review Coverage", [Review Coverage],
+    "Recorded Review Share", [Recorded Review Share],
+    "Merged Share at Snapshot", [Merged Share at Snapshot],
+    "Valid Merge Durations", [Valid Merge Durations],
+    "Invalid Merge Durations", [Invalid Merge Durations],
+    "Average Merge Hours", [Average Merge Hours],
+    "Median Merge Hours", [Median Merge Hours],
+    "P90 Merge Hours", [P90 Merge Hours],
+    "CI Path Changes", [CI Path Changes],
+    "CI Commits", [CI Commits],
+    "DQ Checks", [DQ Checks],
+    "DQ Failures", [DQ Failures],
+    "DQ Warnings", [DQ Warnings],
+    "DQ Runs", [DQ Runs],
+    "DQ Passed", [DQ Passed],
+    "DQ Info", [DQ Info]
+)

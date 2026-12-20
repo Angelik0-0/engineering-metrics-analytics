@@ -1,0 +1,130 @@
+table repository_reconciliation
+	lineageTag: e598d04d-ca65-4c27-8b79-a02b6e42cd3f
+
+	column repository_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b9672e3-4847-4051-b7b2-ba7e6f5d75bd
+		summarizeBy: sum
+		sourceColumn: repository_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 567718ba-9211-427a-a3da-33876a6eeef0
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column language
+		dataType: string
+		lineageTag: a369ff02-7742-4762-9b39-8075ed3f4a30
+		summarizeBy: none
+		sourceColumn: language
+
+		annotation SummarizationSetBy = Automatic
+
+	column band
+		dataType: string
+		lineageTag: c45525e9-1dc0-458d-a4ad-1304f28a3062
+		summarizeBy: none
+		sourceColumn: band
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_cohort
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 77a79fe3-2923-4179-b07c-6e37ad2038c1
+		summarizeBy: none
+		sourceColumn: in_cohort
+
+		annotation SummarizationSetBy = Automatic
+
+	column reported_prs
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ec9c0d6-c8d1-4633-b744-333dfcfc2052
+		summarizeBy: sum
+		sourceColumn: reported_prs
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a845b7c-a243-4204-8498-0595038f1574
+		summarizeBy: sum
+		sourceColumn: review_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_gap
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a92441e-be34-4a46-9a90-041a9b741797
+		summarizeBy: sum
+		sourceColumn: review_gap
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail_prs
+		dataType: int64
+		formatString: 0
+		lineageTag: 57e56594-44db-4367-9ca8-31a855f3476f
+		summarizeBy: sum
+		sourceColumn: detail_prs
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail_pr_gap
+		dataType: int64
+		formatString: 0
+		lineageTag: ff2f66d7-fb19-4597-bdb3-f8aa8e593a94
+		summarizeBy: sum
+		sourceColumn: detail_pr_gap
+
+		annotation SummarizationSetBy = Automatic
+
+	column reported_commits
+		dataType: int64
+		formatString: 0
+		lineageTag: 28ae3c97-fea0-4902-8243-7a1b81f532a4
+		summarizeBy: sum
+		sourceColumn: reported_commits
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail_commits
+		dataType: int64
+		formatString: 0
+		lineageTag: 944139de-d0c8-437e-b370-22994bc99a3b
+		summarizeBy: sum
+		sourceColumn: detail_commits
+
+		annotation SummarizationSetBy = Automatic
+
+	column commit_gap
+		dataType: int64
+		formatString: 0
+		lineageTag: bf08c94c-01c4-4191-b1fb-3fbd0b6fdda1
+		summarizeBy: sum
+		sourceColumn: commit_gap
+
+		annotation SummarizationSetBy = Automatic
+
+	partition repository_reconciliation = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    dq_repository_reconciliation = Source{[Schema="dq",Item="repository_reconciliation"]}[Data]
+				in
+				    dq_repository_reconciliation
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

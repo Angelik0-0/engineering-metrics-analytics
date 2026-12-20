@@ -1,0 +1,113 @@
+table anomaly_activity_events
+	lineageTag: ba05afaf-6694-42da-80bb-4d857a887320
+
+	column metric
+		dataType: string
+		lineageTag: aa7ae46c-851e-4594-85bd-40417ddb38a9
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column flagged_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0fda9548-9748-4e99-ad06-000005bef6ae
+		summarizeBy: none
+		sourceColumn: flagged_month
+
+		variation Variation
+			isDefault
+			relationship: 10107664-d2c9-4939-954a-83fcf738360b
+			defaultHierarchy: LocalDateTable_22f8b20d-8084-4838-8d19-b282fd04c5b9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 574657cf-d9c0-46df-b6cb-44e726870a5f
+		summarizeBy: none
+		sourceColumn: event_month
+
+		variation Variation
+			isDefault
+			relationship: ffbb0e20-8ca5-44ae-ba4f-798fd022c5f8
+			defaultHierarchy: LocalDateTable_6346b16b-b997-4612-8d4b-bb0439616baf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column repository_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d760b992-dd1e-49af-88f7-239eda8e3921
+		summarizeBy: none
+		sourceColumn: repository_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column contribution_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: b774abe8-3250-47c8-b681-1b1b5bea6f27
+		summarizeBy: sum
+		sourceColumn: contribution_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_key
+		dataType: string
+		lineageTag: 97ff797d-8c75-48eb-9780-e5dd995638d6
+		summarizeBy: none
+		sourceColumn: event_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 95b9c8dd-74d2-4584-99a6-894dee1d6f31
+		summarizeBy: none
+		sourceColumn: event_at
+
+		variation Variation
+			isDefault
+			relationship: 29e43932-ef19-4cdc-a1ac-23457d7f60da
+			defaultHierarchy: LocalDateTable_6abfa634-258a-482d-92a7-98fa7a0e21a1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_key = [metric] & " / " & FORMAT([flagged_month], "yyyy-MM")
+		lineageTag: 65396e54-a120-41f0-94c4-ddba2e81e625
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition anomaly_activity_events = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(
+				        "localhost:5432",
+				        "engineering_metrics",
+				        [
+				            Query = "
+				                SELECT
+				                    metric,
+				                    flagged_month,
+				                    event_month,
+				                    repository_id,
+				                    contribution_rank,
+				                    event_key,
+				                    event_at AT TIME ZONE 'UTC' AS event_at
+				                FROM mart.anomaly_activity_events
+				            "
+				        ]
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

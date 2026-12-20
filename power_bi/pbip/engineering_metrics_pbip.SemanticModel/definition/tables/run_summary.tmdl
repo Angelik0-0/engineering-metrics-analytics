@@ -1,0 +1,100 @@
+table run_summary
+	lineageTag: 0c498558-fd4c-4017-ad3f-27f4416320da
+
+	measure 'DQ Runs' = ```
+			
+			        COUNTROWS('run_summary')
+			```
+		formatString: 0
+		lineageTag: 200de05d-657f-4407-bdaa-4ecf01c2b7ea
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 92ccb191-1bed-435b-9b30-f33e3dc77fc3
+		summarizeBy: none
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column checked_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2123ff51-ce81-4b0d-ad50-9eb65eb58a60
+		summarizeBy: none
+		sourceColumn: checked_at
+
+		variation Variation
+			isDefault
+			relationship: 4f02b12b-7ea4-4088-918f-93c97c401498
+			defaultHierarchy: LocalDateTable_fa7306e8-97bc-4fa8-8295-8cd6b8b2bda8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column checks
+		dataType: int64
+		formatString: 0
+		lineageTag: b6fb2c6a-cbe1-4e4f-acdd-57c50f20a4a9
+		summarizeBy: sum
+		sourceColumn: checks
+
+		annotation SummarizationSetBy = Automatic
+
+	column passed
+		dataType: int64
+		formatString: 0
+		lineageTag: 08550441-55c8-4bd0-a8e3-bded2a1081bb
+		summarizeBy: sum
+		sourceColumn: passed
+
+		annotation SummarizationSetBy = Automatic
+
+	column info
+		dataType: int64
+		formatString: 0
+		lineageTag: 76247195-c622-41d2-a931-c683f8c329a2
+		summarizeBy: sum
+		sourceColumn: info
+
+		annotation SummarizationSetBy = Automatic
+
+	column warnings
+		dataType: int64
+		formatString: 0
+		lineageTag: 213099b5-5923-4b43-a5db-76c4e03ab010
+		summarizeBy: sum
+		sourceColumn: warnings
+
+		annotation SummarizationSetBy = Automatic
+
+	column failures
+		dataType: int64
+		formatString: 0
+		lineageTag: cd657d2a-45a5-42d3-bc59-c1104df109eb
+		summarizeBy: sum
+		sourceColumn: failures
+
+		annotation SummarizationSetBy = Automatic
+
+	column not_evaluated
+		dataType: int64
+		formatString: 0
+		lineageTag: c4cf64af-a5a8-4ddd-b364-6d1e8736c76d
+		summarizeBy: sum
+		sourceColumn: not_evaluated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition run_summary = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "engineering_metrics"),
+				    dq_run_summary = Source{[Schema="dq",Item="run_summary"]}[Data]
+				in
+				    dq_run_summary
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
